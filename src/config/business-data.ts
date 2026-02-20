@@ -2,7 +2,7 @@ export const businessData = {
     name: "Sethpro",
     fullName: "Sethpro Uganda Limited",
     tagline: "Precision Auditing & Elite Tax Intelligence",
-    logo: "https://www.sethpro.co.ug/wp-content/uploads/2021/05/sethpro-logo-new.png", // Attempting a standard logo path
+    logo: "https://www.sethpro.co.ug/files/sethpro%20logo-03.png",
     colors: {
         primary: "#0F172A", // Authority Navy
         secondary: "#F8FAFC",
