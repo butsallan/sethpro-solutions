@@ -1,28 +1,13 @@
 import { motion } from "motion/react";
-import { PieChart, BarChart3, Landmark, Calculator, ArrowRight, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, TrendingUp, Scale, FileText, ArrowUpRight } from "lucide-react";
+import { businessData } from "../config/business-data";
 
-const services = [
-  {
-    title: "URA Tax Compliance",
-    icon: <Calculator className="w-8 h-8" />,
-    desc: "Strategic tax planning and filing to minimize liabilities while ensuring full compliance with URA regulations."
-  },
-  {
-    title: "ICPAU Statutory Audit",
-    icon: <ShieldCheck className="w-8 h-8" />,
-    desc: "Rigorous independent auditing services that build stakeholder trust and meet all Ugandan regulatory standards."
-  },
-  {
-    title: "Payroll & HR Advisory",
-    icon: <BarChart3 className="w-8 h-8" />,
-    desc: "Seamless payroll management and NSSF compliance for growing teams in the Kampala metropolitan area."
-  },
-  {
-    title: "Business Valuations",
-    icon: <Landmark className="w-8 h-8" />,
-    desc: "Expert guidance on mergers and acquisitions with deep insights into the East African financial landscape."
-  }
-];
+const iconMap: Record<string, any> = {
+  ShieldCheck: <ShieldCheck className="w-8 h-8" />,
+  Scale: <Scale className="w-8 h-8" />,
+  TrendingUp: <TrendingUp className="w-8 h-8" />,
+  FileText: <FileText className="w-8 h-8" />,
+};
 
 export default function Services() {
   return (
@@ -69,7 +54,7 @@ export default function Services() {
           </motion.div>
 
           <div className="space-y-2">
-            {services.map((s, i) => (
+            {businessData.services.map((s, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: 30 }}
@@ -80,11 +65,11 @@ export default function Services() {
               >
                 <div className="flex items-center gap-8">
                   <div className="text-brand-primary group-hover:scale-110 transition-transform">
-                    {s.icon}
+                    {iconMap[s.icon] || <ShieldCheck className="w-8 h-8" />}
                   </div>
                   <div>
                     <h4 className="text-2xl font-bold text-brand-dark mb-2">{s.title}</h4>
-                    <p className="text-gray-500 font-body text-sm max-w-sm">{s.desc}</p>
+                    <p className="text-gray-500 font-body text-sm max-w-sm">{s.description}</p>
                   </div>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition-all">
@@ -98,3 +83,4 @@ export default function Services() {
     </section>
   );
 }
+

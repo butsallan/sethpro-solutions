@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
-import { Facebook, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { businessData } from "../config/business-data";
 
 export default function Footer() {
   return (
@@ -9,14 +10,14 @@ export default function Footer() {
           <div className="space-y-12">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 bg-brand-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-display font-bold text-xl">F</span>
+                <span className="text-white font-display font-bold text-xl">{businessData.name[0]}</span>
               </div>
               <span className="text-2xl font-display font-bold tracking-tighter">
-                Finovo
+                {businessData.name}
               </span>
             </div>
             <h3 className="text-3xl md:text-4xl font-display font-bold leading-tight max-w-md">
-              Expert advice, industry trends, and practical tips to help you stay ahead
+              {businessData.tagline}
             </h3>
             <div className="flex gap-4">
               {[Facebook, Instagram, Linkedin].map((Icon, i) => (
@@ -38,7 +39,7 @@ export default function Footer() {
             <form className="relative">
               <input
                 type="email"
-                placeholder="jane@framer.com"
+                placeholder="info@sethpro.co.ug"
                 className="w-full bg-white/10 border border-white/10 rounded-full px-8 py-5 focus:outline-none focus:border-brand-primary transition-colors text-white placeholder:text-white/30"
               />
               <button className="absolute right-2 top-2 bottom-2 bg-brand-primary text-white px-8 rounded-full font-bold hover:bg-white hover:text-brand-dark transition-all">
@@ -76,18 +77,19 @@ export default function Footer() {
           <div className="space-y-6">
             <h6 className="font-bold uppercase tracking-widest text-xs text-white/40">Contacts</h6>
             <ul className="space-y-4 text-white/70 font-body text-sm">
-              <li>P.O Box 11673, Kampala, Uganda</li>
-              <li>+256 781 052667</li>
-              <li>info@finovo.co.ug</li>
+              <li>{businessData.contact.address}</li>
+              <li>{businessData.contact.phone}</li>
+              <li>{businessData.contact.email}</li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-white/5 text-white/40 text-xs font-body">
-          <p>© Finovo. All rights reserved.</p>
-          <p>Designed by <a href="#" className="hover:text-white transition-colors underline underline-offset-4">fourtwelve</a>.</p>
+          <p>© {new Date().getFullYear()} {businessData.fullName}. All rights reserved.</p>
+          <p>Designed by <a href="#" className="hover:text-white transition-colors underline underline-offset-4">Agency Pro</a>.</p>
         </div>
       </div>
     </footer>
   );
 }
+

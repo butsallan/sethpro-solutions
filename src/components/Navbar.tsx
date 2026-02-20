@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { businessData } from "../config/business-data";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,10 +23,10 @@ export default function Navbar() {
       <div className="container-custom flex items-center justify-between px-6">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 bg-brand-primary rounded-lg flex items-center justify-center">
-            <span className="text-white font-display font-bold text-xl">F</span>
+            <span className="text-white font-display font-bold text-xl">{businessData.name[0]}</span>
           </div>
           <span className={`text-2xl font-display font-bold tracking-tighter ${isScrolled ? "text-brand-dark" : "text-white"}`}>
-            Finovo
+            {businessData.name}
           </span>
         </div>
 
@@ -82,3 +83,4 @@ export default function Navbar() {
     </nav>
   );
 }
+

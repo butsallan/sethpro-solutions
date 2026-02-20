@@ -8,8 +8,25 @@ import Insights from "./components/Insights";
 import Pricing from "./components/Pricing";
 import Footer from "./components/Footer";
 import WhatsAppWidget from "./components/WhatsAppWidget";
+import { businessData } from "./config/business-data";
+import { useEffect } from "react";
 
 export default function App() {
+  useEffect(() => {
+    // Inject brand colors into CSS variables
+    const root = document.documentElement;
+    root.style.setProperty('--brand-primary', businessData.colors.primary);
+    root.style.setProperty('--brand-dark', businessData.colors.dark);
+    root.style.setProperty('--brand-bg', businessData.colors.secondary);
+
+    // Update SEO
+    document.title = businessData.seo.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', businessData.seo.description);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen selection:bg-brand-primary selection:text-white">
       <Navbar />
@@ -20,7 +37,7 @@ export default function App() {
         <Services />
         <Insights />
 
-        {/* Team Section Placeholder based on template style */}
+        {/* Team Section */}
         <section id="our-team" className="section-padding bg-white">
           <div className="container-custom">
             <div className="grid lg:grid-cols-2 gap-20 items-end mb-20">
@@ -95,7 +112,7 @@ export default function App() {
                 <div className="w-10 h-[1px] bg-brand-dark" />
               </div>
               <h2 className="text-5xl md:text-6xl text-brand-dark leading-tight">
-                Take control of your financial future today
+                Take control of your financial future today with {businessData.name}
               </h2>
               <p className="text-xl text-gray-600 font-body leading-relaxed max-w-2xl mx-auto">
                 Partner with experts who understand your goals and help you achieve lasting success. Let's build a strategy tailored to your needs.
@@ -112,3 +129,4 @@ export default function App() {
     </div>
   );
 }
+

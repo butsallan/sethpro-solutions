@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { businessData } from "../config/business-data";
 
 export default function Hero() {
   return (
@@ -7,8 +8,8 @@ export default function Hero() {
       {/* Cinematic Background */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1590603740183-980e7f6920eb?q=80&w=2070&auto=format&fit=crop"
-          alt="Kampala Skyline at Sunset"
+          src={businessData.hero.bgImage}
+          alt={businessData.fullName}
           className="w-full h-full object-cover brightness-[0.35]"
           referrerPolicy="no-referrer"
         />
@@ -45,10 +46,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white leading-[1.1] mb-8 tracking-tight"
+            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white leading-[1.1] mb-8 tracking-tight uppercase"
           >
-            Kampala's Trusted <br />
-            <span className="text-[#4FD1C5] drop-shadow-sm">Financial Architects</span>
+            {businessData.hero.title}
           </motion.h1>
 
           <motion.p
@@ -57,7 +57,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl text-white/80 mb-12 max-w-xl font-body leading-relaxed"
           >
-            We provide ICPAU-certified auditing, tax optimization, and business advisory for firms looking to scale with precision and legal certainty in Uganda.
+            {businessData.hero.subtitle}
           </motion.p>
 
           <motion.div
@@ -87,3 +87,4 @@ export default function Hero() {
     </section>
   );
 }
+
